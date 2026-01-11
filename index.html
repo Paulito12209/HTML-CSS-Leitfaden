@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Legend - Nordstadt</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar__logo">
+                <span class="sidebar__logo-text">STREET LEGEND</span>
+            </div>
+            <nav class="sidebar__nav">
+                <a href="#" class="sidebar__link sidebar__link--active">
+                    <span class="sidebar__icon sidebar__icon--profile">👤</span>
+                    <span class="sidebar__link-text">Profil</span>
+                </a>
+                <a href="#" class="sidebar__link">
+                    <span class="sidebar__icon sidebar__icon--street">🛣️</span>
+                    <span class="sidebar__link-text">Straße</span>
+                </a>
+                <a href="#" class="sidebar__link">
+                    <span class="sidebar__icon sidebar__icon--pawn">💰</span>
+                    <span class="sidebar__link-text">Pfandbörse</span>
+                </a>
+                <a href="#" class="sidebar__link">
+                    <span class="sidebar__icon sidebar__icon--market">🛒</span>
+                    <span class="sidebar__link-text">Schwarzmarkt</span>
+                </a>
+                <a href="#" class="sidebar__link">
+                    <span class="sidebar__icon sidebar__icon--crime">⚔️</span>
+                    <span class="sidebar__link-text">Verbrechen</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Hauptbereich -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="header__location">
+                    <span class="header__breadcrumb">STEVEN FEED // HANNOVER</span>
+                    <h1 class="header__title">Nordstadt</h1>
+                </div>
+                <div class="header__stats">
+                    <span class="header__stat-label">BEZIEHUNGS-STUFE</span>
+                    <span class="header__stat-value">0%</span>
+                </div>
+                <div class="header__currency">
+                    <div class="header__currency-item">
+                        <span class="header__currency-label">BARGELD</span>
+                        <span class="header__currency-value header__currency-value--money">5.50<span
+                                class="header__currency-symbol">€</span></span>
+                    </div>
+                    <div class="header__currency-item">
+                        <span class="header__currency-label">ENERGIE</span>
+                        <span class="header__currency-value header__currency-value--energy">100<span
+                                class="header__currency-max">+ /100</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Inhalt -->
+            <div class="content">
+                <!-- Willkommensnachricht -->
+                <div class="message">
+                    <span class="message__time">[18:01:35]</span>
+                    <span class="message__text">Willkommen zurück in Schlaue.</span>
+                </div>
+
+                <!-- Profil und Status Container -->
+                <div class="profile-section">
+                    <!-- Profilkarte -->
+                    <div class="profile-card glow-card">
+                        <div class="profile-card__glow"></div>
+                        <div class="profile-card__content">
+                            <div class="profile-card__avatar">
+                                <!-- SVG Avatar mit X-Augen und Pflaster -->
+                                <svg class="profile-card__avatar-svg" viewBox="0 0 150 180"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Haare -->
+                                    <ellipse cx="75" cy="50" rx="50" ry="40" fill="#5D4037" />
+                                    <ellipse cx="75" cy="45" rx="45" ry="35" fill="#6D4C41" />
+                                    <!-- Haarsträhnen -->
+                                    <path d="M35 50 Q45 20 75 25 Q105 20 115 50" fill="#5D4037" />
+                                    <ellipse cx="55" cy="35" rx="15" ry="12" fill="#6D4C41" />
+                                    <ellipse cx="95" cy="35" rx="12" ry="10" fill="#6D4C41" />
+
+                                    <!-- Gesicht -->
+                                    <ellipse cx="75" cy="90" rx="45" ry="50" fill="#E8A87C" />
+
+                                    <!-- Linkes X-Auge -->
+                                    <line x1="45" y1="75" x2="60" y2="90" stroke="#8B0000" stroke-width="4"
+                                        stroke-linecap="round" />
+                                    <line x1="60" y1="75" x2="45" y2="90" stroke="#8B0000" stroke-width="4"
+                                        stroke-linecap="round" />
+
+                                    <!-- Rechtes X-Auge -->
+                                    <line x1="90" y1="75" x2="105" y2="90" stroke="#8B0000" stroke-width="4"
+                                        stroke-linecap="round" />
+                                    <line x1="105" y1="75" x2="90" y2="90" stroke="#8B0000" stroke-width="4"
+                                        stroke-linecap="round" />
+
+                                    <!-- Pflaster über dem Mund -->
+                                    <rect x="50" y="105" width="50" height="25" rx="3" fill="#D4A574" />
+                                    <line x1="55" y1="110" x2="55" y2="125" stroke="#A67B5B" stroke-width="2" />
+                                    <line x1="70" y1="110" x2="70" y2="125" stroke="#A67B5B" stroke-width="2" />
+                                    <line x1="85" y1="110" x2="85" y2="125" stroke="#A67B5B" stroke-width="2" />
+                                    <line x1="95" y1="110" x2="95" y2="125" stroke="#A67B5B" stroke-width="2" />
+
+                                    <!-- Kleine Details auf dem Pflaster -->
+                                    <circle cx="62" cy="117" r="2" fill="#8B7355" />
+                                    <circle cx="78" cy="117" r="2" fill="#8B7355" />
+
+                                    <!-- Körper/Schultern -->
+                                    <ellipse cx="75" cy="165" rx="55" ry="30" fill="#2C2C2C" />
+                                </svg>
+                            </div>
+                            <h2 class="profile-card__name">Neuling</h2>
+                            <p class="profile-card__level">LEVEL 1 LEGEND</p>
+                            <div class="profile-card__progress">
+                                <span class="profile-card__progress-label">PROGRESS</span>
+                                <div class="profile-card__progress-bar">
+                                    <div class="profile-card__progress-fill" style="width: 0%;"></div>
+                                </div>
+                                <span class="profile-card__progress-value">0 / 100 XP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statusbericht -->
+                    <div class="status-report glow-card">
+                        <div class="status-report__glow"></div>
+                        <div class="status-report__content">
+                            <h3 class="status-report__title">STATUSBERICHT</h3>
+
+                            <div class="status-report__list">
+                                <div class="status-report__item">
+                                    <div class="status-report__label">
+                                        <span class="status-report__icon">🍔</span>
+                                        <span class="status-report__name">HUNGER</span>
+                                    </div>
+                                    <div class="status-report__bar-container">
+                                        <div class="status-report__bar status-report__bar--hunger" style="width: 80%;">
+                                        </div>
+                                    </div>
+                                    <span class="status-report__value">80%</span>
+                                </div>
+
+                                <div class="status-report__item">
+                                    <div class="status-report__label">
+                                        <span class="status-report__icon">🥤</span>
+                                        <span class="status-report__name">DURST</span>
+                                    </div>
+                                    <div class="status-report__bar-container">
+                                        <div class="status-report__bar status-report__bar--thirst" style="width: 70%;">
+                                        </div>
+                                    </div>
+                                    <span class="status-report__value">70%</span>
+                                </div>
+
+                                <div class="status-report__item">
+                                    <div class="status-report__label">
+                                        <span class="status-report__icon">🧼</span>
+                                        <span class="status-report__name">HYGIENE</span>
+                                    </div>
+                                    <div class="status-report__bar-container">
+                                        <div class="status-report__bar status-report__bar--hygiene" style="width: 60%;">
+                                        </div>
+                                    </div>
+                                    <span class="status-report__value">60%</span>
+                                </div>
+
+                                <div class="status-report__item">
+                                    <div class="status-report__label">
+                                        <span class="status-report__icon">❤️</span>
+                                        <span class="status-report__name">GESUNDHEIT</span>
+                                    </div>
+                                    <div class="status-report__bar-container">
+                                        <div class="status-report__bar status-report__bar--health" style="width: 100%;">
+                                        </div>
+                                    </div>
+                                    <span class="status-report__value">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.glow-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body>
+
+</html>

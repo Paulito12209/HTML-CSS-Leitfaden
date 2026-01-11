@@ -1,0 +1,590 @@
+/* ===================================
+   Street Legend - Gaming Dashboard
+   BEM Naming Convention
+   =================================== */
+
+/* === Reset & Grundlagen === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Farben */
+    --color-sidebar-bg: #402e32;
+    --color-main-bg: #1a1a1a;
+    --color-card-bg: #252525;
+    --color-card-border: #3a3a3a;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #888888;
+    --color-text-muted: #555555;
+    --color-accent-orange: #ff6b35;
+    --color-accent-red: #e74c3c;
+    --color-accent-yellow: #f1c40f;
+    --color-accent-green: #27ae60;
+    --color-accent-cyan: #00bcd4;
+    --color-accent-blue: #3498db;
+    --color-money: #ffd700;
+    --color-energy: #00ff88;
+
+    /* Status-Farben */
+    --color-hunger: #f39c12;
+    --color-thirst: #3498db;
+    --color-hygiene: #27ae60;
+    --color-health: #e74c3c;
+
+    /* Schriften */
+    --font-primary: 'Inter', sans-serif;
+    --font-display: 'Orbitron', sans-serif;
+
+    /* Abstände & Rahmen */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --border-radius: 16px;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-main-bg);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+}
+
+/* === Layout === */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* === Sidebar Block === */
+.sidebar {
+    width: 200px;
+    background-color: var(--color-sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar__logo {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar__logo-text {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-accent-orange);
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-md) 0 var(--spacing-md) 8px;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    padding-left: 24px;
+    /* Mehr Abstand zum linken Rand */
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.sidebar__link:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-primary);
+}
+
+.sidebar__link--active {
+    background-color: rgba(255, 107, 53, 0.2);
+    color: var(--color-text-primary);
+    border-left: 3px solid var(--color-accent-orange);
+    border-bottom-left-radius: 8px;
+    border-top-left-radius: 8px;
+}
+
+.sidebar__icon {
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+
+.sidebar__link-text {
+    font-weight: 400;
+}
+
+/* === Main Block === */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* === Header Block === */
+.header {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background-color: var(--color-main-bg);
+    border-bottom: 1px solid var(--color-card-border);
+}
+
+.header__location {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.header__breadcrumb {
+    font-size: 0.65rem;
+    color: var(--color-accent-orange);
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.header__title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+
+.header__stats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.header__stat-label {
+    font-size: 0.6rem;
+    color: var(--color-text-primary);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    letter-spacing: 1px;
+}
+
+.header__stat-value {
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+}
+
+.header__currency {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.header__currency-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-xs);
+}
+
+.header__currency-label {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+}
+
+/* Bargeld: Label Grün, Wert Grün */
+.header__currency-item:first-child .header__currency-label {
+    color: rgba(46, 204, 113, 0.7);
+    /* Grünliches Label */
+}
+
+.header__currency-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.header__currency-value--money {
+    color: #2ecc71;
+    /* Kräftiges Grün für den Wert (ehemals Energie-Farbe) */
+}
+
+/* Energie: Label Blau, Wert Hellblau */
+.header__currency-item:last-child .header__currency-label {
+    color: rgba(52, 152, 219, 0.8);
+    /* Bläuliches Label */
+}
+
+.header__currency-value--energy {
+    color: #85c1e9;
+    /* Hellblauer Wert */
+}
+
+.header__currency-symbol {
+    font-size: 0.8rem;
+    margin-left: 2px;
+}
+
+.header__currency-max {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    font-weight: 400;
+}
+
+/* === Content Block === */
+.content {
+    flex: 1;
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* === Message Block === */
+.message {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-card-border);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-radius: 4px;
+}
+
+.message__time {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin-right: var(--spacing-sm);
+    font-family: monospace;
+}
+
+.message__text {
+    color: var(--color-accent-green);
+    font-size: 0.9rem;
+}
+
+/* === Profile Section Block === */
+.profile-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+/* === Profile Card Block === */
+.profile-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    padding: 2px;
+    /* Space for the border glow */
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-card {
+    position: relative;
+    background: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    /* No border here, the glow container handles it effectively */
+}
+
+.glow-card::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    border-radius: var(--border-radius);
+    background: radial-gradient(600px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.15),
+            transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.glow-card:hover::before {
+    opacity: 1;
+}
+
+.profile-card__glow,
+.status-report__glow {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius);
+    padding: 2px;
+    /* Border width */
+    background: radial-gradient(400px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 107, 53, 0.6),
+            transparent 40%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+.glow-card:hover .profile-card__glow,
+.glow-card:hover .status-report__glow {
+    opacity: 1;
+}
+
+.profile-card__content {
+    background-color: var(--color-card-bg);
+    border-radius: calc(var(--border-radius) - 2px);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.profile-card__avatar {
+    width: 140px;
+    height: 160px;
+    border: 2px solid var(--color-card-border);
+    border-radius: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-main-bg);
+    overflow: hidden;
+}
+
+.profile-card__avatar-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.profile-card__name {
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--color-text-primary);
+    letter-spacing: 2px;
+}
+
+.profile-card__level {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    color: var(--color-accent-yellow);
+    letter-spacing: 3px;
+}
+
+.profile-card__progress {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    margin-top: var(--spacing-md);
+}
+
+.profile-card__progress-label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.profile-card__progress-bar {
+    flex: 1;
+    height: 8px;
+    background-color: var(--color-card-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.profile-card__progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent-orange), var(--color-accent-yellow));
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.profile-card__progress-value {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+/* === Status Report Block === */
+.status-report {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    padding: 2px;
+    /* Space for glow */
+    position: relative;
+    overflow: hidden;
+}
+
+.status-report__content {
+    background-color: var(--color-card-bg);
+    border-radius: calc(var(--border-radius) - 2px);
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    position: relative;
+    z-index: 1;
+}
+
+.status-report__title {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    letter-spacing: 2px;
+    /* margin-bottom: var(--spacing-sm); */
+    padding-left: var(--spacing-xs);
+    /* Align with content */
+}
+
+.status-report__list {
+    background-color: #212020;
+    /* Heller als Card BG (#252525) */
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.status-report__item {
+    display: grid;
+    grid-template-columns: 130px 1fr 50px;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.status-report__label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.status-report__icon {
+    font-size: 1rem;
+}
+
+.status-report__name {
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    letter-spacing: 1px;
+}
+
+.status-report__bar-container {
+    height: 12px;
+    background-color: var(--color-card-border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.status-report__bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.status-report__bar--hunger {
+    background-color: var(--color-hunger);
+}
+
+.status-report__bar--thirst {
+    background-color: var(--color-thirst);
+}
+
+.status-report__bar--hygiene {
+    background-color: var(--color-hygiene);
+}
+
+.status-report__bar--health {
+    background-color: var(--color-health);
+}
+
+.status-report__value {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    text-align: right;
+}
+
+/* === Responsive Design === */
+@media (max-width: 1024px) {
+    .profile-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+
+    .sidebar__logo-text,
+    .sidebar__link-text {
+        display: none;
+    }
+
+    .sidebar__link {
+        justify-content: center;
+        padding: var(--spacing-md);
+    }
+
+    .sidebar__icon {
+        font-size: 1.3rem;
+    }
+
+    .header {
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+
+    .header__currency {
+        gap: var(--spacing-lg);
+    }
+
+    .status-report__item {
+        grid-template-columns: 100px 1fr 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header__stats {
+        display: none;
+    }
+
+    .content {
+        padding: var(--spacing-md);
+    }
+
+    .profile-card,
+    .status-report {
+        padding: var(--spacing-md);
+    }
+
+    .status-report__item {
+        grid-template-columns: 80px 1fr 40px;
+    }
+
+    .status-report__name {
+        font-size: 0.65rem;
+    }
+}
